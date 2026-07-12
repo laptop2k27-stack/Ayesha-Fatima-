@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayesha Fatima 🤍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500;1,600&family=Baloo+2:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#6b1e3c;
+    --maroon-deep:#4a1229;
+    --gold:#c9a15c;
+    --blush:#f3d9dd;
+    --cream:#fbf3ec;
+    --ink:#2b1b22;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Nunito',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,.display{font-family:'Cormorant Garamond',serif;}
+  .urdu{font-family:'Noto Nastaliq Urdu',serif; direction:rtl; line-height:2.6;}
+  .cute{font-family:'Baloo 2',cursive;}
+
+  /* ---------- floating hearts ---------- */
+  #heartLayer{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden;}
+  .fheart{position:absolute;bottom:-40px;font-size:18px;opacity:.75;animation:floatUp linear forwards;color:var(--maroon);}
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg);opacity:.9;}
+    100%{transform:translateY(-110vh) rotate(360deg);opacity:0;}
+  }
+
+  /* ---------- gate ---------- */
+  #gate{
+    position:fixed;inset:0;z-index:50;
+    background:linear-gradient(160deg,var(--maroon-deep),var(--maroon));
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;color:var(--cream);transition:opacity .9s ease, visibility .9s;
+  }
+  #gate.hide{opacity:0;visibility:hidden;}
+  #gate .doodle{width:120px;height:120px;margin-bottom:18px;}
+  #gate h1{font-size:2.6rem;font-style:italic;color:var(--gold);}
+  #gate p{margin-top:10px;font-size:1rem;opacity:.85;max-width:280px;}
+  .seal{
+    margin-top:34px;width:92px;height:92px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #d8b06b, var(--gold) 60%, #a9793a 100%);
+    border:3px solid #f1dca4;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--maroon-deep);
+    cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);
+    transition:transform .25s ease;
+  }
+  .seal:hover{transform:scale(1.08) rotate(-4deg);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;align-items:flex-end;
+    background:linear-gradient(180deg, rgba(20,8,14,.15), rgba(20,8,14,.75)), url('images/candlelight-dinner.png') center/cover no-repeat;
+  }
+  .hero-inner{padding:60px 24px 56px;color:var(--cream);position:relative;z-index:2;}
+  .eyebrow{font-family:'Baloo 2',cursive;color:var(--gold);letter-spacing:.08em;font-size:.85rem;text-transform:uppercase;}
+  .hero h1{font-size:3.2rem;font-style:italic;margin-top:6px;line-height:1.05;}
+  .hero p{margin-top:14px;max-width:340px;font-size:1.02rem;color:#f4e6ea;}
+  .scrolldown{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:1.4rem;animation:bob 1.8s ease-in-out infinite;z-index:2;}
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,8px);}}
+
+  section{padding:78px 22px;position:relative;}
+  .section-head{text-align:center;margin-bottom:38px;}
+  .section-head .eyebrow{color:var(--maroon);}
+  .section-head h2{font-size:2.2rem;font-style:italic;color:var(--maroon-deep);margin-top:4px;}
+
+  /* ---------- counter ---------- */
+  .counter{background:var(--maroon);color:var(--cream);text-align:center;}
+  .counter h2{color:var(--gold);}
+  .count-grid{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px;}
+  .count-box{background:rgba(255,255,255,.08);border:1px solid rgba(201,161,92,.5);border-radius:16px;padding:18px 20px;min-width:82px;}
+  .count-box .num{font-family:'Cormorant Garamond',serif;font-size:2.1rem;color:var(--gold);}
+  .count-box .lab{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;opacity:.8;margin-top:2px;}
+  .counter .note{margin-top:26px;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--blush);}
+
+  /* ---------- gallery ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:640px;margin:0 auto;}
+  .polaroid{background:#fff;padding:10px 10px 26px;border-radius:4px;box-shadow:0 10px 22px rgba(75,20,40,.18);transform:rotate(var(--r,0deg));transition:transform .3s ease;}
+  .polaroid:nth-child(1){--r:-4deg;}
+  .polaroid:nth-child(2){--r:3deg;margin-top:22px;}
+  .polaroid:nth-child(3){--r:2deg;}
+  .polaroid:nth-child(4){--r:-3deg;margin-top:-14px;}
+  .polaroid:hover{transform:rotate(0deg) scale(1.04);}
+  .polaroid img{width:100%;height:150px;object-fit:cover;border-radius:2px;display:block;}
+  .polaroid span{display:block;text-align:center;font-family:'Baloo 2',cursive;font-size:.78rem;color:var(--maroon);margin-top:8px;}
+  .collage-wrap{max-width:340px;margin:34px auto 0;text-align:center;}
+  .collage-wrap img{width:100%;border-radius:14px;box-shadow:0 12px 26px rgba(75,20,40,.2);}
+
+  /* ---------- poetry ---------- */
+  .poetry{background:var(--blush);}
+  .poem-card{
+    max-width:560px;margin:0 auto 22px;background:var(--cream);
+    border:1.5px solid var(--gold);border-radius:18px;padding:26px 22px;
+    box-shadow:0 10px 20px rgba(107,30,60,.12);position:relative;
+  }
+  .poem-card::before{content:"❝";position:absolute;top:-18px;left:22px;font-size:2rem;color:var(--gold);background:var(--cream);padding:0 8px;}
+  .poem-card p{font-size:1.35rem;color:var(--maroon-deep);}
+
+  /* ---------- traits ---------- */
+  .traits{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .trait{background:#fff;border-radius:16px;padding:20px 16px;text-align:center;box-shadow:0 6px 16px rgba(75,20,40,.1);}
+  .trait .ic{font-size:1.7rem;}
+  .trait h3{font-family:'Baloo 2',cursive;font-size:.95rem;color:var(--maroon);margin:8px 0 4px;}
+  .trait p{font-size:.82rem;color:#5a4650;}
+
+  /* ---------- song ---------- */
+  .song{background:var(--maroon-deep);color:var(--cream);text-align:center;}
+  .song h2{color:var(--gold);}
+  .cassette{max-width:420px;margin:26px auto 0;background:rgba(255,255,255,.06);border:1px solid rgba(201,161,92,.4);border-radius:18px;padding:16px;}
+  .cassette iframe{width:100%;aspect-ratio:16/9;border-radius:12px;border:none;}
+  .song .cap{margin-top:12px;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--blush);}
+
+  /* ---------- reason generator ---------- */
+  .reason-box{max-width:460px;margin:0 auto;text-align:center;}
+  #reasonText{
+    min-height:70px;display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:var(--maroon-deep);
+    background:#fff;border-radius:14px;padding:18px;box-shadow:0 6px 16px rgba(75,20,40,.1);margin-bottom:18px;
+  }
+  .btn{
+    font-family:'Baloo 2',cursive;background:var(--maroon);color:var(--cream);border:none;
+    padding:13px 26px;border-radius:30px;font-size:.95rem;cursor:pointer;box-shadow:0 8px 18px rgba(107,30,60,.3);
+    transition:transform .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px) scale(1.03);}
+
+  /* ---------- doodle couple ---------- */
+  .doodle-row{display:flex;justify-content:center;margin:18px 0 6px;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:var(--blush);text-align:center;padding:60px 22px 46px;}
+  footer img{width:120px;border-radius:12px;box-shadow:0 10px 22px rgba(0,0,0,.4);margin-bottom:18px;}
+  footer .sign{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;color:var(--gold);margin-top:10px;}
+  footer .small{font-size:.75rem;opacity:.55;margin-top:24px;}
+
+  @media(min-width:680px){
+    .hero h1{font-size:4.2rem;}
+    .gallery{grid-template-columns:repeat(4,1fr);max-width:920px;}
+    .polaroid:nth-child(4){margin-top:22px;}
+    .polaroid:nth-child(2){margin-top:0;}
+  }
+</style>
+</head>
+<body>
+
+<div id="heartLayer"></div>
+
+<!-- GATE -->
+<div id="gate">
+  <svg class="doodle" viewBox="0 0 120 120" fill="none">
+    <circle cx="40" cy="46" r="16" fill="#f3d9dd"/>
+    <circle cx="80" cy="46" r="16" fill="#f3d9dd"/>
+    <path d="M40 62c-10 6-14 16-10 26h20c4-10 0-20-10-26z" fill="#f3d9dd"/>
+    <path d="M80 62c10 6 14 16 10 26H70c-4-10 0-20 10-26z" fill="#f3d9dd"/>
+    <path d="M58 88c-8-8-16-4-16 3 0 6 16 15 16 15s16-9 16-15c0-7-8-11-16-3z" fill="#c9a15c"/>
+  </svg>
+  <h1>Ayesha Fatima</h1>
+  <p class="cute">a little corner of the internet, made only for you</p>
+  <div class="seal" onclick="openSite()">Open ✦</div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">for the girl who has my heart</div>
+    <h1>Ayesha,<br>meri jaan.</h1>
+    <p>Two years in, and you still make every ordinary day feel like this photo — warm, glowing, and exactly where I want to be.</p>
+  </div>
+  <div class="scrolldown">↓</div>
+</section>
+
+<!-- COUNTER -->
+<section class="counter" id="counter">
+  <div class="section-head">
+    <div class="eyebrow" style="color:var(--gold)">our timeline</div>
+    <h2>2 saal, and counting</h2>
+  </div>
+  <div class="count-grid">
+    <div class="count-box"><div class="num" id="c-years">2</div><div class="lab">years</div></div>
+    <div class="count-box"><div class="num" id="c-days">000</div><div class="lab">days total</div></div>
+    <div class="count-box"><div class="num" id="c-hours">00</div><div class="lab">hours</div></div>
+    <div class="count-box"><div class="num" id="c-min">00</div><div class="lab">minutes</div></div>
+  </div>
+  <p class="note">and every single one of them, I'd choose you again.</p>
+</section>
+
+<!-- GALLERY -->
+<section>
+  <div class="section-head">
+    <div class="eyebrow">humari yaadein</div>
+    <h2>Little pieces of us</h2>
+  </div>
+  <div class="gallery">
+    <div class="polaroid"><img src="images/candlelight-dinner.png" alt="candlelight dinner"><span>candlelight & us</span></div>
+    <div class="polaroid"><img src="images/sunset-hands.png" alt="hands at sunset"><span>sunset, held hands</span></div>
+    <div class="polaroid"><img src="images/window-light.png" alt="her by the window"><span>golden hour, her</span></div>
+    <div class="polaroid"><img src="images/him-pillars.jpg" alt="him laughing"><span>your favourite laugh</span></div>
+  </div>
+  <div class="collage-wrap">
+    <img src="images/collage.png" alt="us, always close">
+  </div>
+</section>
+
+<!-- POETRY -->
+<section class="poetry">
+  <div class="section-head">
+    <div class="eyebrow">tumhare liye</div>
+    <h2>Kuch alfaaz, tumhare naam</h2>
+  </div>
+  <div class="poem-card">
+    <p class="urdu">تمہاری خیریت پوچھنا میری صبح کی دعا ہے<br>تمہارا ساتھ ملنا میری زندگی کی وفا ہے</p>
+  </div>
+  <div class="poem-card">
+    <p class="urdu">دو سال گزرے ہیں تیرے پیار کے سائے میں<br>باقی زندگی بھی گزرے تیرے آسرے میں</p>
+  </div>
+  <div class="poem-card">
+    <p class="urdu">تم جو مسکراؤ تو جہاں روشن ہو جائے<br>تمہاری چاہت میں دل کا ہر گوشہ کھو جائے</p>
+  </div>
+</section>
+
+<!-- TRAITS -->
+<section>
+  <div class="section-head">
+    <div class="eyebrow">why you</div>
+    <h2>The way you love people</h2>
+  </div>
+  <div class="traits">
+    <div class="trait"><div class="ic">🫂</div><h3>You check on everyone</h3><p>Before yourself, always.</p></div>
+    <div class="trait"><div class="ic">☕</div><h3>You remember the small things</h3><p>My order, my mood, my bad days.</p></div>
+    <div class="trait"><div class="ic">🌙</div><h3>You stay up when I'm anxious</h3><p>Just to make sure I'm okay.</p></div>
+    <div class="trait"><div class="ic">🤲</div><h3>You care without keeping score</h3><p>That's rare. That's you.</p></div>
+  </div>
+  <div class="doodle-row">
+    <svg width="140" height="70" viewBox="0 0 140 70" fill="none">
+      <circle cx="35" cy="30" r="14" fill="#6b1e3c"/>
+      <circle cx="105" cy="30" r="14" fill="#c9a15c"/>
+      <rect x="30" y="42" width="10" height="20" rx="5" fill="#6b1e3c"/>
+      <rect x="100" y="42" width="10" height="20" rx="5" fill="#c9a15c"/>
+      <path d="M62 52c8-8 8 8 8 8s0-16 8-8" stroke="#6b1e3c" stroke-width="3" stroke-linecap="round"/>
+      <path d="M70 18c-4-6-14-2-8 6 3 4 8 6 8 6s5-2 8-6c6-8-4-12-8-6z" fill="#f3d9dd"/>
+    </svg>
+  </div>
+</section>
+
+<!-- SONG -->
+<section class="song">
+  <div class="section-head">
+    <div class="eyebrow" style="color:var(--gold)">a song for you</div>
+    <h2>Press play, thoda dance karo</h2>
+  </div>
+  <div class="cassette">
+    <iframe src="https://www.youtube.com/embed/gExKe-6Nt8U" title="Tera Ban Jaunga" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <p class="cap">"Tera Ban Jaunga" — because that's exactly the plan.</p>
+</section>
+
+<!-- REASON GENERATOR -->
+<section>
+  <div class="section-head">
+    <div class="eyebrow">tap tap</div>
+    <h2>A reason I love you</h2>
+  </div>
+  <div class="reason-box">
+    <div id="reasonText">tap the button, meri jaan 👇</div>
+    <button class="btn" onclick="newReason()">give me a reason</button>
+  </div>
+</section>
+
+<footer>
+  <img src="images/her-portrait.jpg" alt="Ayesha">
+  <p>To Ayesha Fatima — the calmest, kindest, most caring person I know.</p>
+  <p class="sign">Yours, always. ✦</p>
+  <p class="small">made with love, not a template · just for you</p>
+</footer>
+
+<script>
+  // ---- floating hearts ----
+  const layer = document.getElementById('heartLayer');
+  const symbols = ['♥','❤','💕'];
+  function spawnHeart(){
+    const h = document.createElement('div');
+    h.className = 'fheart';
+    h.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.fontSize = (14 + Math.random()*16) + 'px';
+    h.style.animationDuration = (6 + Math.random()*6) + 's';
+    layer.appendChild(h);
+    setTimeout(()=>h.remove(), 13000);
+  }
+  setInterval(spawnHeart, 900);
+
+  // ---- gate ----
+  function openSite(){
+    document.getElementById('gate').classList.add('hide');
+  }
+
+  // ---- live counter ----
+  // Edit this date to your actual anniversary date (YYYY-MM-DDTHH:mm:ss)
+  const startDate = new Date('2024-07-12T00:00:00');
+  function updateCounter(){
+    const now = new Date();
+    let diffMs = now - startDate;
+    const totalDays = Math.floor(diffMs / (1000*60*60*24));
+    const years = Math.floor(totalDays/365);
+    const hours = Math.floor((diffMs / (1000*60*60)) % 24);
+    const mins = Math.floor((diffMs / (1000*60)) % 60);
+    document.getElementById('c-years').textContent = years;
+    document.getElementById('c-days').textContent = totalDays;
+    document.getElementById('c-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('c-min').textContent = String(mins).padStart(2,'0');
+  }
+  updateCounter();
+  setInterval(updateCounter, 1000*30);
+
+  // ---- reasons ----
+  const reasons = [
+    "Because you worry about everyone but forget to worry about yourself — so I worry about you instead.",
+    "Because your voice is the only thing that fixes my worst days.",
+    "Because you say 'khaya kuch?' before you say hello, every single time.",
+    "Because two years feel like two seconds when I'm with you.",
+    "Because you're soft with the world even when it isn't soft with you.",
+    "Because your smile has ruined every other smile for me.",
+    "Because you remember things I said months ago, like they mattered — because they did.",
+    "Because being 'us' is my favourite thing I've ever built.",
+    "Because you make chaos feel like home.",
+    "Because loving you is the easiest thing I do all day."
+  ];
+  function newReason(){
+    const box = document.getElementById('reasonText');
+    box.style.opacity = 0;
+    setTimeout(()=>{
+      box.textContent = reasons[Math.floor(Math.random()*reasons.length)];
+      box.style.opacity = 1;
+    }, 200);
+  }
+</script>
+
+</body>
+</html>
